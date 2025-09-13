@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sinema Bilet Satın Alma</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+    body {
+        background-color: #1c1c1c;
+        color: #f1f1f1;
+        font-family: Arial, sans-serif;
+    }
+    .header {
+        background-color: #000013;
+        color: #fff;
+        padding: 50px 0;
+        text-align: center;
+    }
+    .btn-buy {
+        background-color: #2e3486;
+        color: white;
+        transition: 0.3s;
+    }
+    .btn-buy:hover {
+        background-color: #ff4757;
+    }
+    .section-title {
+        margin-top: 50px;
+        margin-bottom: 30px;
+        text-align: center;
+        font-weight: bold;
+        color: #f1f1f1;
+    }
+    footer {
+        background-color: #111;
+        color: white;
+        padding: 30px 0;
+        text-align: center;
+        margin-top: 50px;
+    }
+    .filter-area {
+        background: rgba(0,0,0,0.7);
+        border-radius: 15px;
+        padding: 50px 30px;
+        margin-bottom: 50px;
+        background-image: url('353e1546-4c5a-4188-a958-b577698329c6.png');
+        background-size: cover;
+        background-position: center;
+    }
+    .form-label, .form-select, .form-control {
+        color: #fff;
+    }
+    .form-select option {
+        color: #000;
+    }
+    .movie-card {
+        position: relative;
+        overflow: hidden;
+        border-radius: 10px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        transition: transform 0.3s, box-shadow 0.3s;
+        margin-bottom: 30px;
+    }
+    .movie-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 25px rgba(0,0,0,0.6);
+    }
+    .movie-card img {
+        width: 100%;
+        height: 450px;
+        object-fit: cover;
+        display: block;
+    }
+    .movie-info {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        background: linear-gradient(transparent, rgba(0,0,0,0.9));
+        color: #fff;
+        padding: 15px;
+    }
+    .movie-info h5, .movie-info p, .movie-info .price {
+        margin: 0;
+    }
+    .badge-category {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background-color: #0004eb;
+        color: #fff;
+        padding: 5px 10px;
+        border-radius: 5px;
+        font-size: 0.8rem;
+        font-weight: bold;
+    }
+    .rating {
+        color: #ffcc00;
+        font-size: 0.9rem;
+        margin-top: 5px;
+    }
+    .movie-desc {
+        font-size: 0.85rem;
+        margin-top: 5px;
+        color: #ddd;
+    }
+</style>
+</head>
+<body>
+
+<div class="header">
+    <h1>BiletAl</h1>
+    <p>En yeni ve popüler filmleri seçip biletini al!</p>
+</div>
+
+<div class="container my-5">
+
+<!-- Gelişmiş Filtre Alanı -->
+<div class="filter-area" style="background: linear-gradient(135deg, #0c2d7a, #000000); border-radius: 20px; padding: 40px 30px; margin-bottom: 50px; box-shadow: 0 10px 25px rgba(0,0,0,0.6); transition: all 0.3s ease;">
+    <h2 class="text-white text-center mb-4" style="font-family: 'Segoe UI', sans-serif; letter-spacing: 1px;">Filtreni Seç & Keşfet</h2>
+    <div class="row justify-content-center g-4">
+        <div class="col-md-3">
+            <label class="form-label fw-bold" style="color: #f1f1f1;">Film Türü</label>
+            <select class="form-select filter-select" style="border-radius: 12px; padding: 12px; background-color: #2b2b5a; color: #fff; border: none; transition: 0.3s;">
+                <option selected>Tümü</option>
+                <option>Aksiyon</option>
+                <option>Komedi</option>
+                <option>Dram</option>
+                <option>Animasyon</option>
+                <option>Korku</option>
+                <option>Anime</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label fw-bold" style="color: #f1f1f1;">Seans</label>
+            <select class="form-select filter-select" style="border-radius: 12px; padding: 12px; background-color: #2b2b5a; color: #fff; border: none; transition: 0.3s;">
+                <option selected>Tümü</option>
+                <option>12:00</option>
+                <option>15:00</option>
+                <option>18:00</option>
+                <option>21:00</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label fw-bold" style="color: #f1f1f1;">Fiyat Aralığı</label>
+            <select class="form-select filter-select" style="border-radius: 12px; padding: 12px; background-color: #2b2b5a; color: #fff; border: none; transition: 0.3s;">
+                <option selected>Tümü</option>
+                <option>0₺ - 50₺</option>
+                <option>50₺ - 100₺</option>
+                <option>100₺+</option>
+            </select>
+        </div>
+    </div>
+    <div class="text-center mt-4">
+        <button class="btn btn-buy filter-btn" style="border-radius: 12px; padding: 12px 40px; font-size: 1.1rem; font-weight: bold; transition: 0.3s;">Filtrele</button>
+    </div>
+</div>
+
+<style>
+    .filter-select:hover {
+        background-color: #3a3ab8;
+        cursor: pointer;
+    }
+    .filter-btn:hover {
+        background-color: #ff4757;
+        box-shadow: 0 5px 20px rgba(255, 71, 87, 0.6);
+        transform: scale(1.05);
+    }
+</style>
+
+
+    <!-- Popüler Filmler -->
+    <h2 class="section-title">Popüler Filmler</h2>
+    <div class="row">
+        <!-- Film Kartları -->
+        <div class="col-md-3">
+            <div class="movie-card">
+                <span class="badge-category">Korku</span>
+                <img src="the-conjuring-4-1754926987.jpg" alt="Film 1">
+                <div class="movie-info">
+                    <h5>Korku Seansı 4: Son Ayin</h5>
+                    <p>120 dk</p>
+                    <p class="movie-desc">Korku, Gizem ve Gerilim</p>
+                    <p class="price">50₺</p>
+                    <div class="rating">★★★★☆</div>
+                    <a href="#" class="btn btn-buy w-100 mt-2">Bilet Al</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="movie-card">
+                <span class="badge-category">Komedi</span>
+                <img src="2017249-75386468.jpg" alt="Film 2">
+                <div class="movie-info">
+                    <h5>Çıplak Silah</h5>
+                    <p>95 dk</p>
+                    <p class="movie-desc">Arkadaş grubunun eğlenceli ve çılgın maceraları.</p>
+                    <p class="price">45₺</p>
+                    <div class="rating">★★★☆☆</div>
+                    <a href="#" class="btn btn-buy w-100 mt-2">Bilet Al</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="movie-card">
+                <span class="badge-category">Aksiyon, Macera</span>
+                <img src="HO00007368_638833475194827071_superman.png" alt="Film 3">
+                <div class="movie-info">
+                    <h5>Superman</h5>
+                    <p>130 dk</p>
+                    <p class="movie-desc">ünyayı tehdit eden büyük bir tehlike ile yüzleşen süper kahraman.</p>
+                    <p class="price">55₺</p>
+                    <div class="rating">★★★★☆</div>
+                    <a href="#" class="btn btn-buy w-100 mt-2">Bilet Al</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="movie-card">
+                <span class="badge-category">Animasyon</span>
+                <img src="Kpop_Iblis_Avcilari_poster.jpg" alt="Film 4">
+                <div class="movie-info">
+                    <h5>Kpop: İblis Avcıları</h5>
+                    <p>90 dk</p>
+                    <p class="movie-desc">Renkli ve eğlenceli karakterlerin maceraları.</p>
+                    <p class="price">40₺</p>
+                    <div class="rating">★★★★★</div>
+                    <a href="#" class="btn btn-buy w-100 mt-2">Bilet Al</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vizyondakiler -->
+    <h2 class="section-title">Vizyondakiler</h2>
+    <div class="row">
+        <div class="col-md-3">
+            <div class="movie-card">
+                <span class="badge-category">Aksiyon</span>
+                <img src="kara-sovalye-yukseliyor-2025921613440a8a5c6082434fefa0c56fafecbcc580.jpg" alt="Vizyondaki 1">
+                <div class="movie-info">
+                    <h5>Kara Şövalye Yükseliyor</h5>
+                    <p>125 dk</p>
+                    <p class="movie-desc">Heyecan dolu yeni aksiyon filmi sinemalarda!</p>
+                    <p class="price">60₺</p>
+                    <div class="rating">★★★★☆</div>
+                    <a href="#" class="btn btn-buy w-100 mt-2">Bilet Al</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="movie-card">
+                <span class="badge-category">Komedi</span>
+                <img src="e345096f2c24561b8bff50c1a2138f78.jpg" alt="Vizyondaki 2">
+                <div class="movie-info">
+                    <h5>Kadıköy Boğası</h5>
+                    <p>100 dk</p>
+                    <p class="movie-desc">Kahkahalarla dolu yeni komedi filmi.</p>
+                    <p class="price">50₺</p>
+                    <div class="rating">★★★☆☆</div>
+                    <a href="#" class="btn btn-buy w-100 mt-2">Bilet Al</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="movie-card">
+                <span class="badge-category">Anime</span>
+                <img src="e29bebc80ef7e480f5ab8562e9ab42eb.jpg" alt="Vizyondaki 3">
+                <div class="movie-info">
+                    <h5>Demon Slayer: Sonsuzluk Kalesi (Kimetsu No Yaiba The Movie: Infinity Castle)</h5>
+                    <p>95 dk</p>
+                    <p class="movie-desc">Fantastik anime hikayesi heyecanla devam ediyor.</p>
+                    <p class="price">55₺</p>
+                    <div class="rating">★★★★★</div>
+                    <a href="#" class="btn btn-buy w-100 mt-2">Bilet Al</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bilet Satın Alma Formu -->
+    <h2 class="section-title">Bilet Satın Al</h2>
+    <div class="row mb-5">
+        <div class="col-md-6 offset-md-3">
+            <div class="card p-4 shadow-sm" style="background-color:#2b2b2b;">
+                <form>
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Ad Soyad</label>
+                        <input type="text" class="form-control" id="name" placeholder="Adınızı girin" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">E-Posta</label>
+                        <input type="email" class="form-control" id="email" placeholder="E-posta adresiniz" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="city" class="form-label">Şehir</label>
+                        <select class="form-select" id="city" required>
+                            <option selected disabled>Seçiniz...</option>
+                            <option>İstanbul</option>
+                            <option>Ankara</option>
+                            <option>İzmir</option>
+                            <option>Bursa</option>
+                            <option>Antalya</option>
+                            <option>Adana</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="film" class="form-label">Film Seçin</label>
+                        <select class="form-select" id="film" required>
+                            <option selected disabled>Seçiniz...</option>
+                            <option>Aksiyon Kahramanı</option>
+                            <option>Komik Macera</option>
+                            <option>Dram Hikayesi</option>
+                            <option>Animasyon Dünyası</option>
+                            <option>Korku Gecesi</option>
+                            <option>Romantik Komedi</option>
+                            <option>Bilim Kurgu Macerası</option>
+                            <option>Yeni Aksiyon Filmi</option>
+                            <option>Yeni Komedi Filmi</option>
+                            <option>Anime Macerası</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="session" class="form-label">Seans Seçin</label>
+                        <select class="form-select" id="session" required>
+                            <option selected disabled>Seçiniz...</option>
+                            <option>12:00</option>
+                            <option>15:00</option>
+                            <option>18:00</option>
+                            <option>21:00</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="tickets" class="form-label">Bilet Sayısı</label>
+                        <input type="number" class="form-control" id="tickets" min="1" value="1" required>
+                    </div>
+                    <button type="submit" class="btn btn-buy w-100">Bilet Al</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hakkımızda -->
+    <h2 class="section-title">Hakkımızda</h2>
+    <p class="text-center mx-auto" style="max-width:700px;">
+        Biz, sinema severler için en güncel filmleri ve seansları sunan güvenilir bir bilet platformuyuz. Koltuk seçimi ve hızlı ödeme ile biletinizi kolayca alabilirsiniz.
+    </p>
+
+    <!-- İletişim -->
+    <h2 class="section-title">İletişim</h2>
+    <p class="text-center mx-auto" style="max-width:700px;">
+        E-Posta: info@sinema.com | Telefon: +90 123 456 78 90
+    </p>
+
+</div>
+
+<footer>
+    &copy; 2025 Sinema Bilet Satın Alma | Tüm Hakları Saklıdır
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
